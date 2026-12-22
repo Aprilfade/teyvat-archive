@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "games": [
+    {
+      "slug": "genshin",
+      "name": "原神",
+      "nameEn": "Genshin Impact",
+      "accent": "#d3b06b",
+      "provider": "obc",
+      "config": {
+        "root": "../原神",
+        "storyMap": "剧情线/主线章节总表.md",
+        "notesDirs": ["事件", "剧情线", "角色", "分析", "来源"],
+        "channels": [
+          { "key": "任务", "label": "任务", "channelId": 43, "groupLabel": "类型", "chapterParse": true },
+          { "key": "角色", "label": "角色", "channelId": 25, "groupLabel": "地区" },
+          { "key": "书籍", "label": "书籍", "channelId": 68, "groupLabel": "类型" },
+          { "key": "地图文本", "label": "地图文本", "channelId": 251, "groupLabel": "地区" },
+          { "key": "区域", "label": "区域", "channelId": 7, "groupLabel": "地区" },
+          { "key": "角色逸闻", "label": "角色逸闻", "channelId": 261, "groupLabel": "地区" }
+        ]
+      }
+    }
+  ]
+}

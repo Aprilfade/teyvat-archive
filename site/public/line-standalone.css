@@ -1,0 +1,103 @@
+html,
+body.standalone-body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #05070c;
+}
+
+/* ---------- 顶部工具条 ---------- */
+.sbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 18px;
+  background: rgba(8, 11, 17, 0.94);
+  border-bottom: 1px solid rgba(120, 140, 190, 0.14);
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+.sbar-left { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.stitle { font-size: 16px; font-weight: 700; letter-spacing: 2px; color: #e6ebf5; }
+.ssub { font-size: 12px; color: #7d8aa3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; }
+
+.sbtn {
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(120, 145, 190, 0.24);
+  background: rgba(20, 26, 38, 0.85);
+  color: #b8c4da;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sbtn:hover { border-color: #d3b06b; color: #e6ebf5; }
+.sbtn.accent.on { background: #d3b06b; border-color: #d3b06b; color: #101318; font-weight: 700; }
+.zoombox { display: flex; gap: 4px; align-items: center; }
+.zoombox .sbtn { padding: 5px 9px; min-width: 28px; }
+.sbar .region-select { padding: 5px 8px; font-size: 12px; }
+
+/* ---------- 画布 ---------- */
+.sview {
+  position: absolute;
+  inset: 52px 0 0 0;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(80, 110, 190, 0.1), rgba(0, 0, 0, 0) 60%),
+    linear-gradient(180deg, #06080e 0%, #080b12 100%);
+}
+.line-svg.pz {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.line-svg.pz.dragging { cursor: grabbing; }
+
+/* 远景时收起细字号，减少视觉噪音与渲染负担 */
+.line-svg.far .act-tag,
+.line-svg.far .vtick text,
+.line-svg.far .lane-guide text { display: none; }
+
+/* ---------- 图例与状态 ---------- */
+.slegend {
+  position: fixed;
+  left: 18px;
+  bottom: 16px;
+  z-index: 20;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(8, 11, 17, 0.9);
+  border: 1px solid rgba(120, 140, 190, 0.14);
+  font-size: 12px;
+  color: #9aa8c2;
+  display: none;
+  line-height: 1.9;
+  max-width: 470px;
+}
+.slegend.on { display: block; }
+.slegend i.dot { margin-right: 6px; display: inline-block; }
+.slegend-reasons { margin-top: 6px; color: #7d8aa3; }
+.slegend-hint { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(120, 140, 190, 0.12); color: #6f7d96; font-size: 11.5px; }
+
+.sstatus {
+  position: fixed;
+  right: 16px;
+  bottom: 14px;
+  z-index: 20;
+  font-size: 11.5px;
+  color: #6f7d96;
+  background: rgba(8, 11, 17, 0.82);
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(120, 140, 190, 0.12);
+}
+
+.standalone-body .cosmos-card { z-index: 30; }

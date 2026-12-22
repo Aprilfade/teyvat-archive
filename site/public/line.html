@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <script>try{var t=(new URLSearchParams(location.search)).get('theme')||localStorage.getItem('dsh-theme')||'gallery';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>主线长线 · 独立视图</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/line-standalone.css" />
+  </head>
+  <body class="standalone-body">
+<div id="bootLoader" class="boot-loader">
+  <div class="dsh-loading">
+    <div class="dsh-diamond"><span class="dsh-diamond-core"></span></div>
+    <div class="dsh-loading-track"><i></i></div>
+    <div class="dsh-loading-label">正在载入…</div>
+  </div>
+</div>
+    <div class="sbar">
+      <div class="sbar-left">
+        <span class="stitle">主线长线</span>
+        <span class="ssub" id="ssub"></span>
+      </div>
+      <div class="sbar-right">
+        <select id="chapterSel" class="region-select" title="渲染范围"></select>
+        <button class="sbtn accent" id="btnGlobal">全局视图</button>
+        <div class="chips" id="typeChips"></div>
+        <div class="zoombox">
+          <button class="sbtn" id="zoomOut" title="缩小">−</button>
+          <button class="sbtn" id="zoomFit" title="适配">适配</button>
+          <button class="sbtn" id="zoomIn" title="放大">＋</button>
+        </div>
+        <button class="sbtn" id="themeBtn" title="切换昼夜">☀</button>
+        <button class="sbtn" id="btnLegend">图例</button>
+      </div>
+    </div>
+
+    <div class="slegend" id="slegend">
+      <div><i class="dot" style="background:#b39cf0"></i>传说任务</div>
+      <div><i class="dot" style="background:#6fc9be"></i>世界任务</div>
+      <div><i class="dot" style="background:#f0a071"></i>活动 / 限时</div>
+      <div class="slegend-reasons" id="slegendReasons"></div>
+      <div class="slegend-hint">
+        拖拽平移 · 滚轮缩放 · 双击适配<br />
+        悬停幕 → 高亮它名下全部支线；悬停支线 → 为什么挂在这里<br />
+        快捷键：0 适配 · 1 全局视图 · L 图例
+      </div>
+    </div>
+
+    <div class="sview" id="sview">
+      <svg class="line-svg pz" id="pz"></svg>
+      <div class="cosmos-card line-card" id="lineCard"></div>
+    </div>
+
+    <div class="sstatus" id="sstatus">加载中…</div>
+    <script type="module" src="/line-standalone.js"></script>
+  <script>(function(){var b=document.getElementById('themeBtn');function sync(){var t=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';if(b)b.textContent=t==='light'?'☾':'☀';}b&&b.addEventListener('click',function(){var cur=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',cur);try{localStorage.setItem('dsh-theme',cur);}catch(e){}sync();});sync();})();</script>
+</body>
+</html>

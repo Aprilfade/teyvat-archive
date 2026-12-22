@@ -1,0 +1,48 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <script>try{var t=(new URLSearchParams(location.search)).get('theme')||localStorage.getItem('dsh-theme')||'gallery';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>人物关系图 · 3D</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/graph3d.css" />
+  </head>
+  <body class="g3d-body">
+<div id="bootLoader" class="boot-loader">
+  <div class="dsh-loading">
+    <div class="dsh-diamond"><span class="dsh-diamond-core"></span></div>
+    <div class="dsh-loading-track"><i></i></div>
+    <div class="dsh-loading-label">正在载入…</div>
+  </div>
+</div>
+    <div class="sbar">
+      <div class="sbar-left">
+        <span class="stitle">人物关系图 · 3D</span>
+        <span class="ssub" id="g3dsub">加载中…</span>
+      </div>
+      <div class="sbar-right">
+        <button class="sbtn" id="btnAuto">自动旋转</button>
+        <button class="sbtn" id="btnLabels">标签</button>
+        <button class="sbtn" id="btnRegions">地区标签</button>
+        <button class="sbtn" id="btnReset">重置视角</button>
+        <button class="sbtn" id="themeBtn" title="切换昼夜">☀</button>
+        <button class="sbtn" id="btnLegend">图例</button>
+      </div>
+    </div>
+    <div class="g3d-host" id="host"></div>
+    <div class="slegend" id="g3dlegend">
+      <div class="g3d-regions" id="g3dRegions"></div>
+      <div class="slegend-hint">
+        拖拽空白 = 旋转 · Shift/右键拖 = 平移画面 · 拖拽球 = 移动该角色<br />
+        滚轮缩放 · 双击空白 = 重置视角 · 双击球 = 让球归位<br />
+        悬停角色高亮关系，单击搜索；节点越大 = 出场主线幕数越多
+      </div>
+    </div>
+    <div class="sstatus" id="sstatus">加载中…</div>
+    <script type="module" src="/graph3d-page.js"></script>
+  <script>(function(){var b=document.getElementById('themeBtn');function sync(){var t=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';if(b)b.textContent=t==='light'?'☾':'☀';}b&&b.addEventListener('click',function(){var cur=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',cur);try{localStorage.setItem('dsh-theme',cur);}catch(e){}sync();});sync();})();</script>
+</body>
+</html>
+
+

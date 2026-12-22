@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>人物关系图 · 3D</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/graph3d.css">
+  </head>
+  <body class="g3d-body">
+    <div class="sbar">
+      <div class="sbar-left">
+        <span class="stitle">人物关系图 · 3D</span>
+        <span class="ssub" id="g3dsub">89 个角色 · 814 条关系 · 7 个地区 · 服务端 88.6 MB</span>
+      </div>
+      <div class="sbar-right">
+        <button class="sbtn on" id="btnAuto">自动旋转</button>
+        <button class="sbtn on" id="btnLabels">标签</button>
+        <button class="sbtn on" id="btnRegions">地区标签</button>
+        <button class="sbtn" id="btnReset">重置视角</button>
+        <button class="sbtn" id="btnLegend">图例</button>
+      </div>
+    </div>
+    <div class="g3d-host" id="host"><canvas class="g3d-canvas" width="764" height="433" style="width: 764px; height: 433px;"></canvas><div class="cosmos-card g3d-card"></div></div>
+    <div class="slegend" id="g3dlegend">
+      <div class="g3d-regions" id="g3dRegions"><span><i style="background:#9fb6e8"></i>至冬</span><span><i style="background:#6fc9be"></i>须弥城</span><span><i style="background:#f0c878"></i>蒙德城</span><span><i style="background:#f0a071"></i>纳塔</span><span><i style="background:#7fb3f0"></i>枫丹廷</span><span><i style="background:#e0a86b"></i>璃月港</span><span><i style="background:#b39cf0"></i>稻妻城</span></div>
+      <div class="slegend-hint">
+        拖拽旋转 · 滚轮缩放 · 双击重置<br>
+        悬停角色高亮关系，单击搜索；节点越大 = 出场主线幕数越多
+      </div>
+    </div>
+    <div class="sstatus" id="sstatus">角色 89 · 连线 814 · 拖拽旋转 / 滚轮缩放 / 双击重置 · 内存 88.6 MB</div>
+    <script>window.__ERR=[];window.addEventListener("error",function(e){window.__ERR.push(e.message+"@"+(e.filename||"")+":"+(e.lineno||""));var s=document.getElementById("sstatus");if(s)s.textContent="ERR: "+window.__ERR.join(" | ");});</script>
+    <script type="module" src="/graph3d-page.js"></script>
+  
+
+
+</body></html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>剧情站 · 米哈游剧情本地库</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#/">剧情站<span class="brand-sub">本地</span></a>
+      <nav id="gameTabs" class="game-tabs"></nav>
+      <form id="globalSearch" class="global-search">
+        <input id="globalSearchInput" type="search" placeholder="全库搜索台词、角色、书籍…" autocomplete="off" />
+      </form>
+      <button id="themeToggle" class="icon-btn" title="切换昼夜（浅色 = 羊皮纸）">☾</button>
+    </header>
+    <div class="layout">
+      <aside id="sidebar" class="sidebar"></aside>
+      <main id="app" class="main"><div class="loading">加载中…</div></main>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
